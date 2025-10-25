@@ -1,0 +1,60 @@
+<div class="container">
+    <div class="card">
+        <h1 class="page-title">Ramschema - Webbutvecklingsprogrammet</h1>
+
+        <!-- Sökfält -->
+        <div class="search-section">
+            <div class="form-group">
+                <label for="search">Sök kurser (kurskod eller kursnamn):</label>
+                <input type="text" id="search" placeholder="Skriv för att filtrera kurser..." [value]="searchTerm()"
+                    (input)="onSearchChange($event)">
+            </div>
+        </div>
+
+        <!-- Laddning -->
+        <div *ngIf="loading()" class="loading">
+            <p>Laddar kurser...</p>
+        </div>
+
+        <!-- Felmeddelande -->
+        <div *ngIf="error()" class="error">
+            <p>{{ error() }}</p>
+            <button class="btn btn-primary" (click)="loadCourses()">Försök igen</button>
+        </div>
+
+        <!-- Kurstabell -->
+        <div *ngIf="!loading() && !error()" class="table-container">
+            <table class="course-table">
+                <thead>
+                    <tr>
+                        <th (click)="sortBy('code')" class="sortable">
+                            Kurskod
+                        </th>
+                        <th (click)="sortBy('coursename')" class="sortable">
+                            Kursnamn
+                        </th>
+                        <th (click)="sortBy('progression')" class="sortable">
+                            Progression
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let course of filteredAndSortedCourses()">
+                        <td class="course-code">{{ course.code }}</td>
+                        <td class="course-name">{{ course.coursename }}</td>
+                        <td class="progression">
+                            <span class="progression-badge" [class]="'progression-' + course.progression.toLowerCase()">
+                                {{ course.progression }}
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Resultatinfo -->
+            <div class="results-info">
+                <p>Visar {{ filteredAndSortedCourses().length }} av {{ courses().length }} kurser</p>
+            </div>
+        </div>
+    </div>
+</div>

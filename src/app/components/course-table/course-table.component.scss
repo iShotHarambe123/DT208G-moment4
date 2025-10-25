@@ -1,0 +1,214 @@
+/* Sidtitel */
+.page-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Söksektion */
+.search-section {
+  margin-bottom: 2rem;
+}
+
+/* Laddning och felmeddelanden */
+.loading, .error {
+  text-align: center;
+  padding: 2rem;
+  
+  p {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+}
+
+.error {
+  color: #dc2626;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+/* Tabellcontainer */
+.table-container {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+/* Kurstabell */
+.course-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  /* Tabellhuvud */
+  th {
+    background-color: #f9fafb;
+    font-weight: 600;
+    color: #374151;
+
+    &.sortable {
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: #f3f4f6;
+      }
+    }
+  }
+
+  /* Tabellrader */
+  tbody tr {
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: #f9fafb;
+    }
+
+    &:last-child td {
+      border-bottom: none;
+    }
+  }
+
+  /* Kurskod */
+  .course-code {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: #1f2937;
+  }
+
+  /* Kursnamn */
+  .course-name {
+    font-weight: 500;
+  }
+
+  /* Progressionsmärke */
+  .progression-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: center;
+    min-width: 2rem;
+
+    &.progression-a {
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+
+    &.progression-b {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+  }
+}
+
+/* Resultatinfo */
+.results-info {
+  text-align: center;
+  margin-top: 1rem;
+  
+  p {
+    color: #6b7280;
+    font-size: 0.875rem;
+  }
+}
+
+/* Responsiv design */
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+  
+  .search-section {
+    margin-bottom: 1.5rem;
+  }
+  
+  .course-table {
+    font-size: 0.875rem;
+    
+    th, td {
+      padding: 0.75rem 0.5rem;
+    }
+  }
+  
+  .course-name {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .loading, .error {
+    padding: 1.5rem;
+    
+    p {
+      font-size: 1rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 1.4rem;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+  
+  .course-table {
+    font-size: 0.8rem;
+    
+    th, td {
+      padding: 0.5rem 0.25rem;
+    }
+  }
+  
+  .course-name {
+    max-width: 150px;
+  }
+  
+  .course-code {
+    font-size: 0.75rem;
+  }
+  
+  .progression-badge {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+  }
+  
+  .results-info p {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .page-title {
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+  
+  .course-table {
+    th, td {
+      padding: 0.4rem 0.2rem;
+    }
+  }
+  
+  .course-name {
+    max-width: 120px;
+  }
+}
